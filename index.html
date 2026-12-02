@@ -1,97 +1,47 @@
-<!DOCTYPE html>
-<!--
-  ГЛАВНАЯ СТРАНИЦА КОМАНДЫ.
-  Её правит только капитан, в конце практики, через ветку и pull request.
-  Поменять нужно три места, отмеченные «КАПИТАН:». Плитки игроков трогать не нужно —
-  они сами подхватывают карточки из папок players/1 … players/5.
--->
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Команда Аркадиума</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#1A0B2E;--panel:#2D1B4E;--shadow:#0D0518;--text:#F5F3FF;--soft:#D4CCEB;--accent:#FF3CAC;--cyan:#2DE2E6;--gold:#FFD23F;--pixel:"Press Start 2P",monospace}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 Rubik,Arial,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 64px}
-.eyebrow{font:12px/1.6 var(--pixel);color:var(--cyan);margin:0 0 20px}
-h1{font:clamp(28px,5vw,48px)/1.3 var(--pixel);margin:0 0 20px;text-shadow:0 0 24px rgba(255,60,172,.55)}
-.motto{font-size:clamp(18px,2.4vw,24px);color:var(--soft);margin:0 0 48px}
-h2{font:clamp(16px,2.2vw,22px)/1.5 var(--pixel);color:var(--accent);margin:0 0 24px}
-.idea{background:var(--panel);border:3px solid var(--gold);border-radius:4px;box-shadow:6px 6px 0 var(--shadow);padding:28px;margin:0 0 56px}
-.idea p{margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:24px}
-.tile{display:block;color:inherit;text-decoration:none;background:var(--panel);border:3px solid var(--cyan);border-radius:4px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;transition:transform .15s}
-.tile:hover,.tile:focus-visible{transform:translate(-2px,-2px);outline:none;border-color:var(--gold)}
-.prev{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg)}
-.prev iframe{position:absolute;top:0;left:0;width:400%;height:400%;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none}
-.empty .prev{display:grid;place-items:center;border-bottom:3px dashed var(--cyan)}
-.empty .prev span{font:28px var(--pixel);color:var(--cyan)}
-.cap{padding:14px 16px}
-.cap b{display:block;font:12px/1.6 var(--pixel);color:var(--gold);margin-bottom:6px}
-.cap small{color:var(--soft);font-size:15px}
-.empty{border-style:dashed;opacity:.7}
-footer{margin-top:64px;font:11px/1.8 var(--pixel);color:var(--soft)}
-footer a{color:var(--cyan)}
-</style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A0B2E">
+  <meta name="description" content="Брошкинсы — команда игроков Аркадиума. Наша идея для хакатона: Cacao Catch.">
+  <title>Брошкинсы — команда Аркадиума</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <p class="eyebrow">🎮 КОМАНДА АРКАДИУМА · ХАКАТОН 2026</p>
-
-  <!-- КАПИТАН: впиши название команды вместо текста ниже -->
-  <h1>НАЗВАНИЕ КОМАНДЫ</h1>
-
-  <!-- КАПИТАН: впиши девиз команды -->
-  <p class="motto">Здесь будет девиз команды 🔥</p>
-
-  <section class="idea">
-    <h2>НАША ИДЕЯ ДЛЯ ХАКАТОНА</h2>
-    <!-- КАПИТАН: опиши идею мини-игры в 2–3 предложениях -->
-    <p>Здесь будет идея мини-игры, которую команда хочет сделать на хакатоне.</p>
-  </section>
-
-  <h2>ИГРОКИ</h2>
-  <div class="grid" id="grid"></div>
-
-  <footer>Игроки Аркадиума · 2026 · <a href="https://t.me/arcadium_26">@arcadium_26</a></footer>
+<div class="site-shell">
+  <header class="topbar container">
+    <a class="brand" href="./" aria-label="Брошкинсы — на главную"><span class="brand-mark" aria-hidden="true">Б</span><span class="brand-name">БРОШКИНСЫ</span></a>
+    <nav aria-label="Навигация"><a href="#idea">Наша идея</a><a href="#players">Игроки</a></nav>
+  </header>
+  <main>
+    <section class="hero container" aria-labelledby="team-title">
+      <div>
+        <p class="kicker">Команда Аркадиума · 2026</p>
+        <h1 id="team-title">БРОШ<span>КИНСЫ</span></h1>
+        <p class="lead">Ловим идеи, собираем команду и готовим свою игру для Аркадиума. 🎮</p>
+        <div class="hero-actions"><a class="button" href="#players">Познакомиться с командой</a><a class="plain-link" href="#idea">Посмотреть идею</a></div>
+      </div>
+      <div class="arcade-scene" role="img" aria-label="Пиксельная игровая сцена Cacao Catch с падающими какао-бобами">
+        <div class="scene-frame"><div class="scene-screen"><span class="scene-label">CACAO CATCH</span><span class="scene-score">000120</span><i class="bean one"></i><i class="bean two"></i><i class="bean three"></i><i class="basket"></i><i class="scene-base"></i></div></div><span class="scene-badge">READY TO PLAY 👾</span>
+      </div>
+    </section>
+    <section class="section container" id="idea" aria-labelledby="idea-heading">
+      <div class="section-header"><div><p class="section-label">Наш проект</p><h2 id="idea-heading">ИДЕЯ ДЛЯ ХАКАТОНА</h2></div></div>
+      <div class="idea-card"><div class="idea-icon" aria-hidden="true">🎮</div><div><h3>CACAO CATCH</h3><p>Динамичная мини-игра про ловлю какао: собирай падающие бобы, набирай очки и стремись побить свой рекорд. Простые правила, быстрый старт и настоящий аркадный азарт. 🔥</p></div></div>
+    </section>
+    <section class="section players-section container" id="players" aria-labelledby="players-heading">
+      <div class="section-header"><div><p class="section-label">Состав команды</p><h2 id="players-heading">ИГРОКИ</h2></div><p class="section-note">Тулупчик и Прудик уже в игре. Ещё три слота ждут участников. 👾</p></div>
+      <div class="players-grid" id="players-grid">
+        <a class="player-tile filled" href="players/1/"><div class="tile-visual"><img src="images/tulupchik.png" alt="" loading="lazy"></div><div class="tile-copy"><div class="tile-number">ИГРОК 01</div><strong class="tile-name">Тулупчик</strong><span class="tile-status">Открыть карточку</span></div></a>
+        <a class="player-tile filled" href="players/2/"><div class="tile-visual"><img src="images/prudik.png" alt="" loading="lazy"></div><div class="tile-copy"><div class="tile-number">ИГРОК 02</div><strong class="tile-name">Прудик</strong><span class="tile-status">Открыть карточку</span></div></a>
+        <a class="player-tile loading" href="players/3/"><div class="tile-visual"><span class="tile-symbol">?</span></div><div class="tile-copy"><div class="tile-number">ИГРОК 03</div><strong class="tile-name">Слот свободен</strong><span class="tile-status">Ожидаем карточку</span></div></a>
+        <a class="player-tile loading" href="players/4/"><div class="tile-visual"><span class="tile-symbol">?</span></div><div class="tile-copy"><div class="tile-number">ИГРОК 04</div><strong class="tile-name">Слот свободен</strong><span class="tile-status">Ожидаем карточку</span></div></a>
+        <a class="player-tile loading" href="players/5/"><div class="tile-visual"><span class="tile-symbol">?</span></div><div class="tile-copy"><div class="tile-number">ИГРОК 05</div><strong class="tile-name">Слот свободен</strong><span class="tile-status">Ожидаем карточку</span></div></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer container"><span>Брошкинсы · Аркадиум 2026</span><a href="https://t.me/arcadium_26" target="_blank" rel="noopener noreferrer">@arcadium_26</a></footer>
 </div>
-<script>
-{
-  const grid = document.getElementById('grid');
-  const SLOTS = 5;
-
-  for (let n = 1; n <= SLOTS; n++) {
-    const a = document.createElement('a');
-    a.className = 'tile';
-    a.href = 'players/' + n + '/';
-    a.innerHTML = '<div class="prev"></div><div class="cap"><b>ИГРОК №' + n + '</b><small>загрузка…</small></div>';
-    grid.appendChild(a);
-
-    const showCard = name => {
-      a.querySelector('.prev').innerHTML = '<iframe src="players/' + n + '/" title="Карточка игрока №' + n + '" loading="lazy" tabindex="-1"></iframe>';
-      a.querySelector('small').textContent = name || 'Открыть карточку →';
-    };
-    const showEmpty = () => {
-      a.classList.add('empty');
-      a.querySelector('.prev').innerHTML = '<span>?</span>';
-      a.querySelector('small').textContent = 'Слот свободен — ждём игрока';
-    };
-
-    fetch('players/' + n + '/index.html', { cache: 'no-store' })
-      .then(r => r.ok ? r.text() : Promise.reject())
-      .then(html => {
-        if (html.includes('data-slot="empty"')) return showEmpty();
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const h = doc.querySelector('h1');
-        const name = (h && h.textContent.trim()) || (doc.title || '').trim();
-        showCard(name.slice(0, 40));
-      })
-      .catch(() => showCard(''));
-  }
-}
-</script>
+<script src="main.js" defer></script>
 </body>
 </html>
